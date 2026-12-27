@@ -1,6 +1,7 @@
 extension GS1.GeneralSpecificationsStandard {
     @frozen public struct ApplicationIdentifier: Hashable {
         public let value: String
+        public let format: Format
     }
 }
 
@@ -21,7 +22,10 @@ extension GS1.GeneralSpecificationsStandard.ApplicationIdentifier {
             default: throw .identifier
             }
         let digits = bytes.prefix(count)
-        guard digits.count == count, GS1.GeneralSpecificationsStandard.Characters.digits.hold(digits) else { throw .identifier }
+        guard digits.count == count, GS1.GeneralSpecificationsStandard.Characters.digits.hold(digits),
+            let format = Format(assigned: digits)
+        else { throw .identifier }
+        self.format = format
         self.value = String(decoding: digits, as: UTF8.self)
     }
 
@@ -33,6 +37,15 @@ extension GS1.GeneralSpecificationsStandard.ApplicationIdentifier {
         case 11...13, 15...17, 31...36: 6
         case 20: 2
         case 41: 13
+        default: nil
+        }
+    }
+
+    package var decimals: Int? {
+        guard value.utf8.count == 4, let pair = Self.pair(value.utf8), let last = value.utf8.last else { return nil }
+        return switch pair {
+        case 31...36, 39: Int(last - UInt8(ascii: "0"))
+        case 43 where value.utf8.dropFirst(2).first == UInt8(ascii: "3"): 2
         default: nil
         }
     }

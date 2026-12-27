@@ -30,11 +30,21 @@ struct `GS1.GeneralSpecificationsStandard.ElementString.Concatenation Tests` {
         #expect(try GS1.GeneralSpecificationsStandard.ElementString.Concatenation(message.description).elements == elements)
     }
 
+    @Test(arguments: ["11250504\u{1D}10ABC", "11250504\u{1D}10ABC\u{1D}", "1125050410ABC\u{1D}"])
+    func `one separator after any element string is read, needed or not, and is not written back`(text: String) throws {
+        let message = try GS1.GeneralSpecificationsStandard.ElementString.Concatenation(text)
+        #expect(message.interpretation == "(11)250504(10)ABC")
+        #expect(message.description == "1125050410ABC")
+    }
+
+    @Test(arguments: ["\u{1D}10ABC", "\u{1D}", "10ABC\u{1D}\u{1D}", "10ABC\u{1D}\u{1D}11250504", "11250504\u{1D}\u{1D}10ABC"])
+    func `a separator before the first element string and a second one are refused`(text: String) {
+        #expect(throws: GS1.GeneralSpecificationsStandard.ElementString.Error.separator) { try GS1.GeneralSpecificationsStandard.ElementString.Concatenation(text) }
+    }
+
     @Test
-    func `a separator out of place, a cut value and an unknown identifier are refused`() throws {
+    func `a cut value and an unknown identifier are refused`() throws {
         let gtin = try GS1.GeneralSpecificationsStandard.ApplicationIdentifier("01")
-        #expect(throws: GS1.GeneralSpecificationsStandard.ElementString.Error.separator) { try GS1.GeneralSpecificationsStandard.ElementString.Concatenation("10ABC\u{1D}") }
-        #expect(throws: GS1.GeneralSpecificationsStandard.ElementString.Error.identifier) { try GS1.GeneralSpecificationsStandard.ElementString.Concatenation("11250504\u{1D}10ABC") }
         #expect(throws: GS1.GeneralSpecificationsStandard.ElementString.Error.length(gtin)) { try GS1.GeneralSpecificationsStandard.ElementString.Concatenation("010952123") }
         #expect(throws: GS1.GeneralSpecificationsStandard.ElementString.Error.identifier) { try GS1.GeneralSpecificationsStandard.ElementString.Concatenation("5012") }
     }

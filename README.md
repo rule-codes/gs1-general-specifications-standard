@@ -12,17 +12,26 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "GS1 General Specifications Standard", package: "gs1-general-specifications-standard")`
 - `.product(name: "GS1 General Specifications Standard JSON", package: "gs1-general-specifications-standard")`, which needs `traits: ["JSON"]` on the `.package` line
 - `.product(name: "GS1 General Specifications Standard Form", package: "gs1-general-specifications-standard")`, which needs `traits: ["Form"]` on the `.package` line
+- `.product(name: "GS1 General Specifications Standard Calendar", package: "gs1-general-specifications-standard")`, which needs `traits: ["Calendar"]` on the `.package` line
+- `.product(name: "GS1 General Specifications Standard Decimal", package: "gs1-general-specifications-standard")`, which needs `traits: ["Decimal"]` on the `.package` line
+- `.product(name: "GS1 General Specifications Standard Position", package: "gs1-general-specifications-standard")`, which needs `traits: ["Position"]` on the `.package` line
 
 ## Products
 
 - `GS1 General Specifications Standard` (library)
 - `GS1 General Specifications Standard JSON` (library)
 - `GS1 General Specifications Standard Form` (library)
+- `GS1 General Specifications Standard Calendar` (library)
+- `GS1 General Specifications Standard Decimal` (library)
+- `GS1 General Specifications Standard Position` (library)
 
 ## Traits
 
 - `JSON`
 - `Form`
+- `Calendar`
+- `Decimal`
+- `Position`
 
 ## Platforms
 
@@ -36,11 +45,25 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 The package implements Release 26.0 of January 2026.
 
-- The formats of the application identifiers (section 3.2): a value is held to its characters and to at most 90 of them, and only an identifier of a key or of predefined length has its whole value checked. Whether an identifier of three or four digits is assigned is not checked either.
-- The meaning of a value that is no key: dates (sections 3.4 and 7.12), decimal positions (7.8.7) and geographic positions (7.13).
+- What a part of a value may say beyond its characters and its length: a code of another document (countries, currencies, the sexes of ISO/IEC 5218), a flag that is 0 or 1 (AI 4321 to 4323), a serial number that may not begin with 0 (AI 8011), an IBAN, percent-encoded text. The currency of AI 391n and 393n stands in the first three digits of the value and is no part of `decimal`.
+- The unit of a measure (Tables 3-2 and 3-3), and which identifiers must or must not stand together (section 4.13).
+- That a date is on the calendar is checked when `ElementString.Date` reads it, not when the element string is made.
 - The check digits of price and weight fields (sections 7.9.2 to 7.9.4), which are used inside numbers for restricted circulation.
 - The way from 14 digits back to a shorter GTIN: a GTIN-12 may begin with zeros of its own, so the document states no rule for it (section 1.3.1).
 - The U.P.C. Prefix (section 1.2.3.4): a prefix is read by Table 1-4, also in 12 digits. The two tables differ on the prefix 5.
 - Where a GS1 Company Prefix ends inside a key: the digits do not say it.
 - ISBN, ISMN and ISSN, which are other documents.
 - Drawing and scanning a symbol, the `%` that a GS1 QR Code may use as separator included.
+
+## Notice
+
+`Tests/Fixtures/GS1_Application_Identifiers.jsonld` is GS1's own list of application identifiers, version 1.2, last modified on 26 January 2026, from [ref.gs1.org](https://ref.gs1.org/ai/GS1_Application_Identifiers.jsonld), fetched on 27 December 2026 and unchanged. A test compares the package with it.
+
+That file is under the Apache License 2.0 (`Tests/Fixtures/LICENSE`), and the AGPL and commercial licence above do not cover it:
+
+```
+Copyright 2015-2019 GS1 AISBL
+Licensed under the Apache License, Version 2.0
+```
+
+GS1 and the GS1 logo are registered trademarks of GS1 AISBL. This package is independent of GS1.

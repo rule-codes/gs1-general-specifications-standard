@@ -63,4 +63,42 @@ struct `GS1.GeneralSpecificationsStandard.ElementString Tests` {
         #expect(throws: GS1.GeneralSpecificationsStandard.ElementString.Error.character(batch)) { try GS1.GeneralSpecificationsStandard.ElementString(batch, "A B") }
         #expect(throws: GS1.GeneralSpecificationsStandard.ElementString.Error.character(signature)) { try GS1.GeneralSpecificationsStandard.ElementString(signature, "A+B") }
     }
+
+    @Test(arguments: [
+        ("253", "5412345000129"), ("423", "528"), ("423", "528056276"), ("4330", "023020"), ("4330", "000250-"), ("7007", "250101"),
+        ("7007", "250101250103"), ("7011", "250101"), ("7011", "2501011430"), ("7258", "2/3"), ("8008", "25010114"), ("8008", "2501011430"),
+        ("8008", "250101143059"), ("8043", "123456789012345678"), ("8043", "1234567890123456789"), ("3929", "0123456789"),
+    ])
+    func `an optional part may be there or not`(identifier: String, value: String) throws {
+        #expect(try GS1.GeneralSpecificationsStandard.ElementString(GS1.GeneralSpecificationsStandard.ApplicationIdentifier(identifier), value).value == value)
+    }
+
+    @Test(arguments: [
+        ("423", "5280"), ("7007", "2501012501"), ("7011", "25010114"), ("8008", "250101143"), ("8008", "25010114305"), ("3922", "12"), ("3912", "71012"),
+    ])
+    func `a part of another length is refused`(identifier: String, value: String) throws {
+        let identifier = try GS1.GeneralSpecificationsStandard.ApplicationIdentifier(identifier)
+        #expect(throws: GS1.GeneralSpecificationsStandard.ElementString.Error.length(identifier)) {
+            try GS1.GeneralSpecificationsStandard.ElementString(identifier, value)
+        }
+    }
+
+    @Test(arguments: [("421", "5A8123"), ("4330", "000250+"), ("7040", "A123"), ("7258", "2-3"), ("7230", "E 123"), ("8030", "A/B"), ("8030", "A.B")])
+    func `a character outside the set of its part is refused`(identifier: String, value: String) throws {
+        let identifier = try GS1.GeneralSpecificationsStandard.ApplicationIdentifier(identifier)
+        #expect(throws: GS1.GeneralSpecificationsStandard.ElementString.Error.character(identifier)) {
+            try GS1.GeneralSpecificationsStandard.ElementString(identifier, value)
+        }
+    }
+
+    @Test
+    func `8030 takes 90 characters of set 64 and the pad character of Table 7-22`() throws {
+        let identifier = try GS1.GeneralSpecificationsStandard.ApplicationIdentifier("8030")
+        let characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_="
+        #expect(try GS1.GeneralSpecificationsStandard.ElementString(identifier, characters).value == characters)
+        #expect(try GS1.GeneralSpecificationsStandard.ElementString(identifier, String(repeating: "A", count: 90)).value.utf8.count == 90)
+        #expect(throws: GS1.GeneralSpecificationsStandard.ElementString.Error.length(identifier)) {
+            try GS1.GeneralSpecificationsStandard.ElementString(identifier, String(repeating: "A", count: 91))
+        }
+    }
 }

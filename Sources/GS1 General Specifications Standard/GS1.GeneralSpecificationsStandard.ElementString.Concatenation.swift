@@ -16,12 +16,13 @@ extension GS1.GeneralSpecificationsStandard.ElementString.Concatenation {
         var rest = text.utf8[...]
         var elements: [GS1.GeneralSpecificationsStandard.ElementString] = []
         while !rest.isEmpty {
+            guard rest.first != Self.separator else { throw .separator }
             let identifier = try GS1.GeneralSpecificationsStandard.ApplicationIdentifier(leading: rest)
             rest = rest.dropFirst(identifier.value.utf8.count)
             let field = identifier.predefined.map { rest.prefix($0) } ?? rest.prefix { $0 != Self.separator }
             rest = rest[field.endIndex...]
             elements.append(try GS1.GeneralSpecificationsStandard.ElementString(identifier, String(decoding: field, as: UTF8.self)))
-            if identifier.predefined == nil, rest.popFirst() != nil, rest.isEmpty { throw .separator }
+            if rest.first == Self.separator { rest = rest.dropFirst() }
         }
         self.elements = elements
     }

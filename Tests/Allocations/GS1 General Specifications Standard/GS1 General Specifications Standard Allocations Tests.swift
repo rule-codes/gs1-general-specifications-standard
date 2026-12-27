@@ -273,6 +273,14 @@
         }
 
         @Test
+        func `format description`() throws {
+            let value = try GS1.GeneralSpecificationsStandard.ApplicationIdentifier("253")
+            Self.record("GS1.GeneralSpecificationsStandard.ApplicationIdentifier.Format.description", expected: 1) {
+                Benchmark.consume(value.format.description)
+            }
+        }
+
+        @Test
         func `a key from text`() {
             Self.record("GS1.GeneralSpecificationsStandard.Key.init(_:)", expected: 0) {
                 do throws(GS1.GeneralSpecificationsStandard.Error) { Benchmark.consume(try Self.read(GS1.GeneralSpecificationsStandard.GTIN.self, "614141234561")) } catch {}

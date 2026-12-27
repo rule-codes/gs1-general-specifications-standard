@@ -11,26 +11,15 @@ extension GS1.GeneralSpecificationsStandard.ElementString {
         _ identifier: GS1.GeneralSpecificationsStandard.ApplicationIdentifier,
         _ value: some StringProtocol
     ) throws(GS1.GeneralSpecificationsStandard.ElementString.Error) {
-        let count = value.utf8.count
-        let characters: GS1.GeneralSpecificationsStandard.Characters
-        if let predefined = identifier.predefined {
-            guard count == predefined else { throw .length(identifier) }
-            characters = .digits
-        } else {
-            guard (1...90).contains(count) else { throw .length(identifier) }
-            characters =
-                switch identifier.value {
-                case "8010": .set39
-                case "8030": .set64
-                default: .set82
-                }
-        }
-        guard characters.hold(value.utf8) else { throw .character(identifier) }
+        let isPredefined = identifier.predefined != nil
+        if isPredefined { try identifier.format.verify(value, of: identifier) }
+        let isKey: Bool
         do throws(GS1.GeneralSpecificationsStandard.Error) {
-            try Self.verify(value, as: identifier)
+            isKey = try Self.verify(value, as: identifier)
         } catch {
             throw .key(identifier, error)
         }
+        if !isKey, !isPredefined { try identifier.format.verify(value, of: identifier) }
         self.identifier = identifier
         self.value = String(value)
     }
@@ -38,7 +27,7 @@ extension GS1.GeneralSpecificationsStandard.ElementString {
     private static func verify(
         _ value: some StringProtocol,
         as identifier: GS1.GeneralSpecificationsStandard.ApplicationIdentifier
-    ) throws(GS1.GeneralSpecificationsStandard.Error) {
+    ) throws(GS1.GeneralSpecificationsStandard.Error) -> Bool {
         switch identifier.value {
         case "00": _ = try GS1.GeneralSpecificationsStandard.SSCC(value)
         case "01", "02", "03": _ = try GS1.GeneralSpecificationsStandard.GTIN(value)
@@ -54,8 +43,9 @@ extension GS1.GeneralSpecificationsStandard.ElementString {
         case "8013": _ = try GS1.GeneralSpecificationsStandard.GMN(value)
         case "8014": _ = try GS1.GeneralSpecificationsStandard.HIDRI(value)
         case "8017", "8018": _ = try GS1.GeneralSpecificationsStandard.GSRN(value)
-        default: break
+        default: return false
         }
+        return true
     }
 
     public var interpretation: String { "(\(identifier.value))\(value)" }

@@ -1,0 +1,70 @@
+extension GS1.GeneralSpecificationsStandard.ApplicationIdentifier.Format {
+
+    internal init?(assigned digits: some Swift.Collection<UInt8>) {
+        let number = digits.reduce(0) { $0 * 10 + Int($1 - UInt8(ascii: "0")) }
+        let decimals = UInt8(number % 10)
+        switch number {
+        case 0, 8017, 8018: self.init(.fixed(.digits, 18))
+        case 1...3, 8001: self.init(.fixed(.digits, 14))
+        case 10, 21, 22, 243, 254, 420, 710...717, 4318, 7020...7022, 7240, 8002, 8012: self.init(.upTo(20, .set82))
+        case 11...13, 15...17, 4326, 7006, 8005: self.init(.fixed(.digits, 6))
+        case 20, 7241: self.init(.fixed(.digits, 2))
+        case 30, 37: self.init(.upTo(8, .digits))
+        case 90, 240, 241, 250, 251, 400, 401, 403, 4308, 4319, 7002, 7023, 8004: self.init(.upTo(30, .set82))
+        case 91...99, 7256: self.init(.upTo(90, .set82))
+        case 235: self.init(.upTo(28, .set82))
+        case 242: self.init(.upTo(6, .digits))
+        case 253: self.init(.fixed(.digits, 13), .upTo(17, .set82).optional)
+        case 255: self.init(.fixed(.digits, 13), .upTo(12, .digits).optional)
+        case 402: self.init(.fixed(.digits, 17))
+        case 410...417, 7001: self.init(.fixed(.digits, 13))
+        case 421: self.init(.fixed(.digits, 3), .upTo(9, .set82))
+        case 422, 424, 426: self.init(.fixed(.digits, 3))
+        case 423, 425: self.init(.fixed(.digits, 3), .upTo(12, .digits, least: 0).inSteps(of: 3))
+        case 427, 7008: self.init(.upTo(3, .set82))
+
+        case 3100...3169, 3200...3379, 3400...3579, 3600...3699, 3950...3959:
+            guard decimals <= 5 else { return nil }
+            self.init(.fixed(.digits, 6))
+
+        case 3900...3909, 3920...3929: self.init(.upTo(15, .digits, least: decimals + 1))
+        case 3910...3919, 3930...3939: self.init(.fixed(.digits, 3), .upTo(15, .digits, least: decimals + 1))
+        case 3940...3943, 8111: self.init(.fixed(.digits, 4))
+        case 4300, 4301, 4310, 4311, 4320: self.init(.upTo(35, .set82))
+        case 4302...4306, 4312...4316, 7257, 8110, 8112, 8200: self.init(.upTo(70, .set82))
+        case 4307, 4317: self.init(.fixed(.set82, 2))
+        case 4309: self.init(.fixed(.digits, 20))
+        case 4321...4323, 7252: self.init(.fixed(.digits, 1))
+        case 4324, 4325, 7003: self.init(.fixed(.digits, 10))
+        case 4330...4333: self.init(.fixed(.digits, 6), .fixed(.minus, 1).optional)
+        case 7004: self.init(.upTo(4, .digits))
+        case 7005: self.init(.upTo(12, .set82))
+        case 7007: self.init(.fixed(.digits, 6), .fixed(.digits, 6).optional)
+        case 7009, 7255: self.init(.upTo(10, .set82))
+        case 7010: self.init(.upTo(2, .set82))
+        case 7011: self.init(.fixed(.digits, 6), .fixed(.digits, 4).optional)
+        case 7030...7039: self.init(.fixed(.digits, 3), .upTo(27, .set82))
+        case 7040: self.init(.fixed(.digits, 1), .fixed(.set82, 3))
+        case 7041: self.init(.upTo(4, .set82))
+        case 7230...7239: self.init(.fixed(.set82, 2), .upTo(28, .set82))
+        case 7242, 8013, 8014, 8020: self.init(.upTo(25, .set82))
+        case 7250: self.init(.fixed(.digits, 8))
+        case 7251: self.init(.fixed(.digits, 12))
+        case 7253, 7254, 7259: self.init(.upTo(40, .set82))
+        case 7258: self.init(.fixed(.digits, 1), .fixed(.solidus, 1), .fixed(.digits, 1))
+        case 8003: self.init(.fixed(.digits, 14), .upTo(16, .set82).optional)
+        case 8006, 8026: self.init(.fixed(.digits, 14), .fixed(.digits, 2), .fixed(.digits, 2))
+        case 8007: self.init(.upTo(34, .set82))
+        case 8008: self.init(.fixed(.digits, 8), .upTo(4, .digits).inSteps(of: 2).optional)
+        case 8009: self.init(.upTo(50, .set82))
+        case 8010: self.init(.upTo(30, .set39))
+        case 8011: self.init(.upTo(12, .digits))
+        case 8019: self.init(.upTo(10, .digits))
+        case 8030: self.init(.upTo(90, .set64))
+        case 8040, 8041: self.init(.fixed(.digits, 15))
+        case 8042: self.init(.fixed(.digits, 32))
+        case 8043: self.init(.fixed(.digits, 18), .upTo(2, .digits).optional)
+        default: return nil
+        }
+    }
+}
