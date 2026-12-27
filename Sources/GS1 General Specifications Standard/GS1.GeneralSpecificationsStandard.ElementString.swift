@@ -25,7 +25,7 @@ extension GS1.GeneralSpecificationsStandard.ElementString {
                 default: .set82
                 }
         }
-        guard value.utf8.allSatisfy(characters.contains) else { throw .character(identifier) }
+        guard characters.hold(value.utf8) else { throw .character(identifier) }
         do throws(GS1.GeneralSpecificationsStandard.Error) {
             try Self.verify(value, as: identifier)
         } catch {

@@ -8,7 +8,7 @@ extension GS1.GeneralSpecificationsStandard.CheckCharacters {
 
     public init(_ body: some StringProtocol) throws(GS1.GeneralSpecificationsStandard.Error) {
         guard (1...23).contains(body.utf8.count) else { throw .length(body.utf8.count) }
-        guard body.utf8.allSatisfy(GS1.GeneralSpecificationsStandard.Characters.set82.contains) else { throw .character }
+        guard GS1.GeneralSpecificationsStandard.Characters.set82.hold(body.utf8) else { throw .character }
         self.init(characters: body.utf8)
     }
 
@@ -46,7 +46,7 @@ extension GS1.GeneralSpecificationsStandard.CheckCharacters {
     }
 
     internal func matches(_ pair: some Swift.Collection<UInt8>) -> Bool {
-        pair.elementsEqual([Self.character(remainder / 32), Self.character(remainder % 32)])
+        pair.first == Self.character(remainder / 32) && pair.dropFirst().first == Self.character(remainder % 32)
     }
 }
 

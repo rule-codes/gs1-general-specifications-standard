@@ -8,7 +8,7 @@ extension GS1.GeneralSpecificationsStandard {
 extension GS1.GeneralSpecificationsStandard.GTIN {
 
     public init(_ text: some StringProtocol) throws(GS1.GeneralSpecificationsStandard.Error) {
-        guard text.utf8.allSatisfy(GS1.GeneralSpecificationsStandard.Characters.digits.contains) else { throw .character }
+        guard GS1.GeneralSpecificationsStandard.Characters.digits.hold(text.utf8) else { throw .character }
         guard let length = Length(digits: text.utf8.count) else { throw .length(text.utf8.count) }
         try GS1.GeneralSpecificationsStandard.CheckDigit.verify(text.utf8)
         self.value = String(text)

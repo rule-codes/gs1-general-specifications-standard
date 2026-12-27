@@ -1,7 +1,7 @@
 extension GS1.GeneralSpecificationsStandard.Key {
 
     internal static func digits(_ text: some StringProtocol, count: Int) throws(GS1.GeneralSpecificationsStandard.Error) -> String {
-        guard text.utf8.allSatisfy(GS1.GeneralSpecificationsStandard.Characters.digits.contains) else { throw .character }
+        guard GS1.GeneralSpecificationsStandard.Characters.digits.hold(text.utf8) else { throw .character }
         guard text.utf8.count == count else { throw .length(text.utf8.count) }
         try GS1.GeneralSpecificationsStandard.CheckDigit.verify(text.utf8)
         return String(text)
@@ -15,9 +15,9 @@ extension GS1.GeneralSpecificationsStandard.Key {
         let count = text.utf8.count
         guard count >= 13 else { throw .length(count) }
         let number = text.utf8.prefix(13)
-        guard number.allSatisfy(GS1.GeneralSpecificationsStandard.Characters.digits.contains) else { throw .character }
+        guard GS1.GeneralSpecificationsStandard.Characters.digits.hold(number) else { throw .character }
         try GS1.GeneralSpecificationsStandard.CheckDigit.verify(number)
-        guard count <= 13 + limit, text.utf8.dropFirst(13).allSatisfy(serial.contains) else { throw .serial }
+        guard count <= 13 + limit, serial.hold(text.utf8.dropFirst(13)) else { throw .serial }
         return String(text)
     }
 

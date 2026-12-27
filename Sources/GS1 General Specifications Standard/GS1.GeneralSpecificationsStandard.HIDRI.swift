@@ -8,7 +8,7 @@ extension GS1.GeneralSpecificationsStandard.HIDRI {
 
     public init(_ text: some StringProtocol) throws(GS1.GeneralSpecificationsStandard.Error) {
         let value = try Self.checked(text)
-        guard !value.utf8.dropLast(2).allSatisfy(GS1.GeneralSpecificationsStandard.Characters.digits.contains) else { throw .reference }
+        guard !GS1.GeneralSpecificationsStandard.Characters.digits.hold(value.utf8.dropLast(2)) else { throw .reference }
         self.value = value
     }
 }

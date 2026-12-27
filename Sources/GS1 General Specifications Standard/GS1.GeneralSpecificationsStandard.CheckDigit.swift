@@ -7,7 +7,7 @@ extension GS1.GeneralSpecificationsStandard {
 extension GS1.GeneralSpecificationsStandard.CheckDigit {
 
     public init(_ body: some StringProtocol) throws(GS1.GeneralSpecificationsStandard.Error) {
-        guard body.utf8.allSatisfy(GS1.GeneralSpecificationsStandard.Characters.digits.contains) else { throw .character }
+        guard GS1.GeneralSpecificationsStandard.Characters.digits.hold(body.utf8) else { throw .character }
         switch body.utf8.count {
         case 7, 11, 12, 13, 16, 17: self.init(digits: body.utf8)
         default: throw .length(body.utf8.count)

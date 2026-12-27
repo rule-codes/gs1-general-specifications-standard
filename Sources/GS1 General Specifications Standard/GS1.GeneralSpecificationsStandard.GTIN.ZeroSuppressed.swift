@@ -8,7 +8,7 @@ extension GS1.GeneralSpecificationsStandard.GTIN {
 extension GS1.GeneralSpecificationsStandard.GTIN.ZeroSuppressed {
 
     public init(_ text: some StringProtocol) throws(GS1.GeneralSpecificationsStandard.Error) {
-        guard text.utf8.allSatisfy(GS1.GeneralSpecificationsStandard.Characters.digits.contains) else { throw .character }
+        guard GS1.GeneralSpecificationsStandard.Characters.digits.hold(text.utf8) else { throw .character }
         guard text.utf8.count == 6 else { throw .length(text.utf8.count) }
         let value = String(text)
         let body =

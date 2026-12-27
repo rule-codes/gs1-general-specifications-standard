@@ -24,9 +24,14 @@ extension GS1.GeneralSpecificationsStandard.Characters {
         }
     }
 
+    internal func hold(_ text: some Swift.Collection<UInt8>) -> Bool {
+        for byte in text where !contains(byte) { return false }
+        return true
+    }
+
     internal func verify(_ text: some StringProtocol, limit: Int) throws(GS1.GeneralSpecificationsStandard.Error) {
         guard let first = text.utf8.first, text.utf8.count <= limit else { throw .length(text.utf8.count) }
-        guard text.utf8.allSatisfy(contains) else { throw .character }
+        guard hold(text.utf8) else { throw .character }
         guard Self.digits.contains(first) else { throw .start }
     }
 }

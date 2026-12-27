@@ -21,7 +21,7 @@ extension GS1.GeneralSpecificationsStandard.ApplicationIdentifier {
             default: throw .identifier
             }
         let digits = bytes.prefix(count)
-        guard digits.count == count, digits.allSatisfy(GS1.GeneralSpecificationsStandard.Characters.digits.contains) else { throw .identifier }
+        guard digits.count == count, GS1.GeneralSpecificationsStandard.Characters.digits.hold(digits) else { throw .identifier }
         self.value = String(decoding: digits, as: UTF8.self)
     }
 
@@ -39,7 +39,7 @@ extension GS1.GeneralSpecificationsStandard.ApplicationIdentifier {
 
     private static func pair(_ bytes: some Swift.Collection<UInt8>) -> Int? {
         let pair = bytes.prefix(2)
-        guard pair.count == 2, pair.allSatisfy(GS1.GeneralSpecificationsStandard.Characters.digits.contains) else { return nil }
+        guard pair.count == 2, GS1.GeneralSpecificationsStandard.Characters.digits.hold(pair) else { return nil }
         return pair.reduce(0) { $0 * 10 + Int($1 - UInt8(ascii: "0")) }
     }
 }
