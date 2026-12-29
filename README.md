@@ -4,7 +4,7 @@ The GS1 General Specifications Standard: GTIN and the other GS1 identification k
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -40,6 +40,50 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - tvOS 27
 - watchOS 27
 - visionOS 27
+
+## Interface
+
+### GS1_General_Specifications_Standard
+
+- `GS1.GeneralSpecificationsStandard` (enum)
+- `GS1.GeneralSpecificationsStandard.ApplicationIdentifier` (struct)
+- `GS1.GeneralSpecificationsStandard.ApplicationIdentifier.Format` (struct)
+- `GS1.GeneralSpecificationsStandard.CPID` (struct)
+- `GS1.GeneralSpecificationsStandard.CheckCharacters` (struct)
+- `GS1.GeneralSpecificationsStandard.CheckDigit` (struct)
+- `GS1.GeneralSpecificationsStandard.ElementString` (struct)
+- `GS1.GeneralSpecificationsStandard.ElementString.Concatenation` (struct)
+- `GS1.GeneralSpecificationsStandard.ElementString.Error` (enum)
+- `GS1.GeneralSpecificationsStandard.Error` (enum)
+- `GS1.GeneralSpecificationsStandard.GCN` (struct)
+- `GS1.GeneralSpecificationsStandard.GDTI` (struct)
+- `GS1.GeneralSpecificationsStandard.GIAI` (struct)
+- `GS1.GeneralSpecificationsStandard.GINC` (struct)
+- `GS1.GeneralSpecificationsStandard.GLN` (struct)
+- `GS1.GeneralSpecificationsStandard.GMN` (struct)
+- `GS1.GeneralSpecificationsStandard.GRAI` (struct)
+- `GS1.GeneralSpecificationsStandard.GSIN` (struct)
+- `GS1.GeneralSpecificationsStandard.GSRN` (struct)
+- `GS1.GeneralSpecificationsStandard.GTIN` (struct)
+- `GS1.GeneralSpecificationsStandard.GTIN.Indicator` (enum)
+- `GS1.GeneralSpecificationsStandard.GTIN.Length` (enum)
+- `GS1.GeneralSpecificationsStandard.GTIN.ZeroSuppressed` (struct)
+- `GS1.GeneralSpecificationsStandard.HIDRI` (struct)
+- `GS1.GeneralSpecificationsStandard.ITIP` (struct)
+- `GS1.GeneralSpecificationsStandard.Key` (protocol)
+- `GS1.GeneralSpecificationsStandard.Prefix` (enum)
+- `GS1.GeneralSpecificationsStandard.Prefix.Circulation` (enum)
+- `GS1.GeneralSpecificationsStandard.SSCC` (struct)
+
+### GS1_General_Specifications_Standard_Calendar
+
+- `GS1.GeneralSpecificationsStandard.ElementString.Date` (enum)
+- `GS1.GeneralSpecificationsStandard.ElementString.Date.Error` (enum)
+
+### GS1_General_Specifications_Standard_Position
+
+- `GS1.GeneralSpecificationsStandard.Position` (struct)
+- `GS1.GeneralSpecificationsStandard.Position.Error` (enum)
 
 ## Left out
 
