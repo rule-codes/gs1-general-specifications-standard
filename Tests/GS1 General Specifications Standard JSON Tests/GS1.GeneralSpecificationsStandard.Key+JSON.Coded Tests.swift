@@ -10,7 +10,7 @@
         private func written<Value: GS1.GeneralSpecificationsStandard.Key & JSON.Coded>(_ type: Value.Type, _ text: String) throws {
             let value = try Value.coder.parse(json: .string(text))
             #expect(value.value == text)
-            #expect(Value.serialize(value).value.string == text)
+            #expect(try Value.serialize(value).value.string == text)
         }
 
         @Test
