@@ -11,6 +11,9 @@
             var node = Form.Node.value(text)
             let value = try Value.fields.parse(&node)
             #expect(value.value == text)
+            var written = Form.Node.value("")
+            try Value.fields.serialize(value, into: &written)
+            #expect(written == .value(text))
         }
 
         @Test
