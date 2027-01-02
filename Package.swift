@@ -18,6 +18,7 @@ let package = Package(
         .library(name: "GS1 General Specifications Standard Calendar", targets: ["GS1 General Specifications Standard Calendar"]),
         .library(name: "GS1 General Specifications Standard Decimal", targets: ["GS1 General Specifications Standard Decimal"]),
         .library(name: "GS1 General Specifications Standard Position", targets: ["GS1 General Specifications Standard Position"]),
+        .library(name: "GS1 General Specifications Standard Test Support", targets: ["GS1 General Specifications Standard Test Support"]),
     ],
     traits: [
         .trait(name: "JSON", description: "GS1 General Specifications Standard JSON: each key as a JSON string, over json"),
@@ -80,10 +81,18 @@ let package = Package(
                 .product(name: "Decimal", package: "decimal", condition: .when(traits: ["Position"])),
             ]
         ),
+        .target(
+            name: "GS1 General Specifications Standard Test Support",
+            dependencies: [
+                .target(name: "GS1 General Specifications Standard")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "GS1 General Specifications Standard Tests",
             dependencies: [
-                .target(name: "GS1 General Specifications Standard")
+                .target(name: "GS1 General Specifications Standard"),
+                .target(name: "GS1 General Specifications Standard Test Support"),
             ]
         ),
         .testTarget(
